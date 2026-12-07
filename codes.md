@@ -78,5 +78,19 @@ TBLPROPERTIES (
 ```
 External table points directly to the CSV in HDFS.
 
+#### Verify Table
+```sql
+-- show all tables
+SHOW TABLES; 
+
+-- see the data types and columns
+DESCRIBE FORMATTED pm25_raw;
+
+-- display records
+SELECT *
+FROM pm25_raw
+LIMIT 5;
+```
+
 
 
