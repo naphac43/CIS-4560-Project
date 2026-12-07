@@ -1,6 +1,12 @@
 # PM2.5 Air Pollution Analysis, 2016–2020
 #### CIS 4560 – Big Data (Term Project)
 
+# Team 1
+Citlaly Juarez
+Elsi Castro
+Lucienne Olmos
+Napha Chapha
+
 ## Project Objective
 Identify geographic areas and times of year with higher estimated PM2.5 pollution using Hadoop and Hive.
 
