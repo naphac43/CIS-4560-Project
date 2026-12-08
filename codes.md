@@ -1,54 +1,44 @@
 # Command Lines, Scripts, and SQL Used
 
-## 1. Transferring Local CSV to Server
-
-#### Create a new folder in server
-```bash
-ssh [username]@137.131.31.52
-mkdir -p ~/term_project 
-```
+## 1. Transferring Local CSV to HDFS
 
 #### Verify Local CSV Location
 ```bash
 cd ~/Downloads
-ls -lh “Daily_Census_Tract-Level_PM2.5_Concentrations,_2016_-_2020_20260116.csv”
+ls -lh 'Daily_Census_Tract-Level_PM2.5_Concentrations,_2016_-_2020_20260116.csv'
+```
+#### Log into Server
+```
+ssh nchapha@137.131.31.52
 ```
 
-#### Initiate Transfer to Server
-```bash
-scp "Daily_Census_Tract-Level_PM2.5_Concentrations,_2016_-_2020_20260116.csv" [username]@137.131.31.52:term_project/pm25.csv
-```
-
-#### Verify File on Server
-```bash
-cd ~/term_project
-ls -lh pm25.csv
-head -n 5 pm25.csv
-```
----
-
-## 2. Upload into Hadoop's HDFS
+#### Create the HDFS Directory 
 ```bash
 hdfs dfs -mkdir -p /user/[username]/term_project/raw
-hdfs dfs -put ~/term_project/pm25.csv /user/[username]/term_project/raw/
+```
+
+#### Upload into Hadoop's HDFS
+Return to Local GitBash and run:
+```bash
+ssh -C -T [username]@137.131.31.52 "hdfs dfs -put - /user/[username]/term_project/raw/pm25.csv" < "Daily_Census_Tract-Level_PM2.5_Concentrations,_2016_-_2020_20260116.csv"
 ```
 
 #### Verify
+Within the Server, run:
 ```bash
 hdfs dfs -ls -h /user/[username]/term_project/raw/
-hdfs dfs -du -h /user/[username]/term_project/raw/
 ```
-Should be able to see: **/user/nchapha/term_project/raw/pm25.csv**
+You should be able to see **pm25.csv**
 
 ---
 
-## 3. Create Table in Beeline
+## 2. Create Table in Beeline
 #### Initiate Beeline
 ```bash
 beeline
 ```
 
-#### Use Database
+#### Use Database and Verify Current Database
 ```sql
 use [username];
 SELECT current_database();
@@ -76,13 +66,10 @@ TBLPROPERTIES (
     'external.table.purge'='false'
 );
 ```
-External table points directly to the CSV in HDFS.
+The external table points directly to the CSV in HDFS.
 
 #### Verify Table
 ```sql
--- show all tables
-SHOW TABLES; 
-
 -- see the data types and columns
 DESCRIBE FORMATTED pm25_raw;
 
@@ -91,6 +78,10 @@ SELECT *
 FROM pm25_raw
 LIMIT 5;
 ```
+  
+---
+## 3. Queries
+
 
 
 
